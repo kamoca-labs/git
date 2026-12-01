@@ -6,9 +6,12 @@ argument-hint: "[<link|PR/MR number>] [approve] [context]"
 
 # git:review
 
-## Tool
+## References
 
-Read [../mr/references/forge.md](../mr/references/forge.md) with Read. It tells you how to find the forge and the PR/MR from the link or the number, and which tool to use.
+Read with Read:
+
+- [../mr/references/forge.md](../mr/references/forge.md): how to find the forge and the PR/MR from the link or the number, and which tool to use.
+- [references/comments.md](references/comments.md): voice, shape, severity, anchor, summary and how to publish the comments.
 
 ## Steps
 
@@ -26,20 +29,11 @@ Read [../mr/references/forge.md](../mr/references/forge.md) with Read. It tells 
    - **description × code**: does the PR/MR do what its `## What changes` section says (or `## O que muda` in an older PR/MR)? Is there a test for the `## How to test` section?
    - **design**: invoke the `craft:craft` skill (Skill tool) on the changed files, if the plugin is installed.
    Do not repeat what the open discussions already say. Do not comment on style that a linter catches.
-6. Show the findings to the user before you publish, one per line: `file:line`, severity (`blocking`, `suggestion`, `nit`) and the comment. Wait for the confirmation. The user can cut or rewrite any finding.
-7. Publish everything in a single review:
-   - **GitHub (MCP)**: create the pending review (`pull_request_review_write` with `method: create`), add one comment per finding (`add_comment_to_pending_review`, with `path`, `line` and `side`) and submit with `method: submit_pending`, `event: COMMENT` or `REQUEST_CHANGES`;
-   - **GitHub (CLI)**: `gh api repos/{owner}/{repo}/pulls/<n>/reviews` with `commit_id`, `event`, `body` and `comments[]` (`path`, `line`, `side`, `body`);
-   - **GitLab (MCP)**: `save_merge_request_review` with `method: submit_review`, `comments` (`file`, `new_line` or `old_line`, `body`), `summary` and `verdict`. Send at most 20 comments per call. Above that, split the call, and send the `summary` only in the last one;
-   - **GitLab (CLI)**: one discussion per finding (`glab api projects/:id/merge_requests/<iid>/discussions` with `position`), then the summary with `glab mr note`.
-   When the fix is obvious and fits in the line, use the suggestion block of the forge (` ```suggestion `). The summary has two or three lines, with the overview and the verdict: `Approved`, `Approved with suggestions` or `Changes required`.
+6. Show the findings to the user before you publish, one per line: `file:line`, severity (`blocking`, `suggestion`, `nit`) and the comment, written as the comments reference says. Wait for the confirmation. The user can cut or rewrite any finding.
+7. Publish everything in a single review, as the comments reference says.
 8. If `approve` is in the arguments and there is no `blocking` finding, approve: `event: APPROVE` on GitHub, `method: approve` with the `sha` from step 2 on GitLab (or `gh pr review --approve`, `glab mr approve`).
 9. Return the link of the PR/MR and the number of published comments.
 
-## Tone of the comments
+To publish the findings of a review that already ran in the conversation, such as `/code-review`, the user calls `/git:comment` instead.
 
-- Write in the language of the project. If it is unclear, use the user's language. Be direct and give the reason: "this overflows with an empty list because...", not "maybe review this".
-- Put the severity at the start of the comment: `**blocking:**`, `**suggestion:**` or `**nit:**`.
-- On GitLab, no line starts with `/`. GitLab treats such a line as a quick action.
-
-**Never** publish without the confirmation from step 6. **Never** mention an AI, and never use `Co-Authored-By` or "Generated with" in the comments.
+**Never** publish without the confirmation from step 6.
