@@ -2,7 +2,7 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
-## Unreleased
+## 0.12.0 (2026-12-01)
 
 ### New features
 
