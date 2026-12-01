@@ -2,6 +2,16 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
+## Unreleased
+
+### New features
+
+- `/git:comment` publishes the findings of a review that already ran in the conversation, such as `/code-review`, as one review with a comment on each line of the PR/MR, under the user's account. It takes the line from the diff, moves a finding it cannot anchor to the summary and skips what an open discussion already raises. Claude cannot invoke it by itself.
+
+### Improvements
+
+- `skills/review/references/comments.md` holds the voice, shape, severity, line anchor, summary and publishing of review comments, shared by `/git:review` and `/git:comment`. A comment opens with the problem in bold, says what triggers it and ends with one concrete suggestion. The severity orders the comments and goes in the summary, not in each comment.
+
 ## 0.11.0 (2026-11-16)
 
 ### New features

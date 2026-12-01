@@ -6,6 +6,7 @@
 - [Commit and chain another command](#commit-and-chain-another-command)
 - [Open the PR/MR](#open-the-prmr)
 - [Review the PR/MR of another person](#review-the-prmr-of-another-person)
+- [Comment the findings of a review](#comment-the-findings-of-a-review)
 - [Diagnose the CI](#diagnose-the-ci)
 - [Write the daily](#write-the-daily)
 - [Release a version](#release-a-version)
@@ -85,6 +86,25 @@ The PR/MR never uses squash, on creation or on merge. On GitLab, the MR has the 
 ```
 
 Claude reads the diff, the discussions and the context that you pass. It shows the findings (`file:line`, severity and comment). Nothing is published before your confirmation. Then the findings go out in a single review, with inline comments. With no argument, Claude looks for the PR/MR where you are a reviewer.
+
+## Comment the findings of a review
+
+```
+/code-review https://gitlab.example.com/team/app/-/merge_requests/34
+/git:comment
+/git:comment skip 5,6
+/git:comment only 1,2 approve
+```
+
+The review already ran and you saw the findings. `/git:comment` publishes them on the PR/MR, each one on its line, in a single review under your account, with a short summary at the end. Claude takes the line from the diff, not from the finding, and moves a finding it cannot anchor to the summary. A finding that an open discussion already raises is not published again.
+
+Each comment states the problem, what triggers it and the change it suggests. The severity orders the comments and goes in the summary:
+
+```markdown
+**The manual reads only the first page.** The `max_results` of json-api-paginate is 100, and `links.next` is not followed here. With more than 100 published videos (there are about 60 scripts today), the extra ones disappear from the manual without a warning, and their screen shows "Coming soon".
+
+Suggestion: fetch the next pages, filter by group/screen on the backend, or at least flag when `meta.last_page > 1`.
+```
 
 ## Diagnose the CI
 
