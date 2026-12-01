@@ -41,9 +41,9 @@ test('only the entry skills are visible to Claude', () => {
   assert.deepStrictEqual(visible, ENTRY)
 })
 
-test('the skills that merge, tag or authorize main are user-only', () => {
+test('the skills that merge, tag, authorize main or comment as the user are user-only', () => {
   const hidden = skills.filter((skill) => /^disable-model-invocation: true$/m.test(skillText(skill)))
-  assert.deepStrictEqual(hidden, ['main', 'publish', 'release'])
+  assert.deepStrictEqual(hidden, ['comment', 'main', 'publish', 'release'])
 })
 
 test('no skill uses user-invocable: false without disable-model-invocation: true', () => {

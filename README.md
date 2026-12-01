@@ -35,6 +35,7 @@ Semantic, atomic and explained commits, always on a dedicated branch. A PR/MR ha
 | `/git:commit` | `[/git:main] [/<plugin>:<command> ...] [instructions]` | Reads the diff and the conversation, groups the changes by subject, commits with a body and pushes. On main without `/git:main`, it creates a branch first. A command from another plugin in the arguments runs after the push |
 | `/git:mr` | `[@reviewer ...\|@auto] [draft] [target:<branch>] [instructions]` | Opens the PR/MR on GitHub or GitLab through the forge MCP, or through the CLI (`gh`, `glab`) when there is no MCP. Semantic title, a description with **Why** and **What changes**, reviewers given or suggested from the history (`@auto`), draft and target. If the branch already has a PR/MR, it updates that PR/MR |
 | `/git:review` | `[<link\|PR/MR number>] [approve] [context]` | Reviews the PR/MR of another person from the link, the number or your review queue. Shows the findings for confirmation and publishes them in a single review, with inline comments |
+| `/git:comment` | `[<link\|PR/MR number>] [only <n,...>\|skip <n,...>] [approve] [instructions]` | Publishes the findings of a review that already ran in the conversation, such as `/code-review`, as one review with a comment on each line, under your account. It does not review again. Claude cannot invoke it by itself |
 | `/git:ci` | `[<link\|PR/MR number\|pipeline id>] [retry] [context]` | Diagnoses GitHub Actions or GitLab CI: reads the log of the failed jobs, finds the cause and proposes the fix. With `retry`, it runs only the intermittent failures again |
 | `/git:ci-cd` | `[gitlab\|github]` | Creates or fixes the pipeline: the PR/MR runs the tests and the image build, the merge skips the tests that already passed on the same tree, and the deploy uses the image of the commit SHA. Gates the merge on a green pipeline |
 | `/git:daily` | `[since:yesterday\|YYYY-MM-DD] [repos folder]` | Collects the commits of all local repos and the PR/MR from GitHub and GitLab since the last business day, and writes the daily (yesterday, today, blockers) in your language |
@@ -95,6 +96,8 @@ git log --grep 'Main-Risk:'
 | `skills/mr/SKILL.md` | steps, format and commands of the PR/MR |
 | `skills/mr/references/forge.md` | forge, project and tool (MCP, CLI or a request to the user), shared by the forge commands. It is a reference, not a skill, so it adds nothing to the skill listing |
 | `skills/review/SKILL.md` | PR/MR review with a confirmation before it publishes |
+| `skills/review/references/comments.md` | voice, shape, severity, line anchor, summary and publishing of review comments, shared by `/git:review` and `/git:comment` |
+| `skills/comment/SKILL.md` | publishes the findings of a review from the conversation as inline comments |
 | `skills/ci/SKILL.md` | CI diagnosis and retry of intermittent failures |
 | `skills/ci-cd/SKILL.md` | pipeline flow: tests and build in the PR/MR, no repeated tests on the merge, deploy by SHA. It has the templates of GitLab CI and GitHub Actions, and the `check-tested` scripts |
 | `skills/daily/SKILL.md` | collection of commits and PR/MR, and the daily text |
