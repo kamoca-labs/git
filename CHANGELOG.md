@@ -2,11 +2,15 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
-## 0.12.0 (2026-12-01)
+## 0.12.0 (2026-12-21)
 
 ### New features
 
 - `/git:comment` publishes the findings of a review that already ran in the conversation, such as `/code-review`, as one review with a comment on each line of the PR/MR, under the user's account. It takes the line from the diff, moves a finding it cannot anchor to the summary and skips what an open discussion already raises. Claude cannot invoke it by itself.
+
+### Fixes
+
+- `/git:main` typed in the Claude desktop app now authorizes a commit or a push to main. The app saves the prompt as text blocks, and the hook read only plain-text prompts, so it denied the commit. A `/git:main` inside a system reminder, a quoted line or a skill body still does not count.
 
 ### Improvements
 
