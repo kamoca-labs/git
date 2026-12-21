@@ -22,6 +22,7 @@ export type Sandbox = {
   casesLog: string
   git: (...args: string[]) => string
   prompt: (text: string) => void
+  transcript: (entries: object[]) => void
   call: (rule: string, toolCall: ToolCall) => SpawnSyncReturns<string>
   run: (rule: string, command: string) => SpawnSyncReturns<string>
   commit: (rule: string, message: string) => SpawnSyncReturns<string>
@@ -92,13 +93,13 @@ export function sandbox(branch = 'feat/x'): Sandbox {
 
   const git = initRepo(repo, branch)
 
-  const prompt = (text: string) => {
-    const entries = [
-      { type: 'user', message: { role: 'user', content: text } },
-      { type: 'user', message: { role: 'user', content: [{ type: 'text', text: 'skill /git:main' }] } },
-    ]
+  const writeTranscript = (entries: object[]) => {
     fs.writeFileSync(transcript, entries.map((entry) => JSON.stringify(entry)).join('\n'))
   }
+  const prompt = (text: string) => writeTranscript([
+    { type: 'user', message: { role: 'user', content: text } },
+    { type: 'user', message: { role: 'user', content: [{ type: 'text', text: 'skill /git:main' }] } },
+  ])
   prompt('/git:commit')
 
   const call = (rule: string, toolCall: ToolCall) => spawnSync('node', [path.join(RULES, `${rule}.ts`)], {
@@ -109,7 +110,7 @@ export function sandbox(branch = 'feat/x'): Sandbox {
   const run = (rule: string, command: string) => call(rule, bash(command))
   const commit = (rule: string, message: string) => run(rule, `git commit -F - <<'EOF'\n${message}\nEOF`)
 
-  return { repo, auditLog, casesLog, git, prompt, call, run, commit }
+  return { repo, auditLog, casesLog, git, prompt, transcript: writeTranscript, call, run, commit }
 }
 
 export function allowed(result: SpawnSyncReturns<string>) {
