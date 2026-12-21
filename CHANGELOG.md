@@ -50,7 +50,7 @@ Notes reconstructed from commits and manifest versions. Historical dates identif
 
 - `/git:commit` keeps a structural change (`refactor`, `perf`) and a behavior change (`feat`, `fix`) in separate commits, in this order: preparatory refactor, behavior, cleanup refactor. This rule moved here from `craft:atdd`.
 
-## 0.7.0 — 2026-10-30
+## 0.7.0 (2026-10-30)
 
 ### New features
 
@@ -64,7 +64,7 @@ Notes reconstructed from commits and manifest versions. Historical dates identif
 
 Evidence: [pipeline workflow](https://github.com/kamoca-labs/git/commit/9f5d173), [command naming](https://github.com/kamoca-labs/git/commit/ac556ef), [packaging](https://github.com/kamoca-labs/git/commit/07820e5).
 
-## 0.6.0 — 2026-10-20
+## 0.6.0 (2026-10-20)
 
 ### New features
 
@@ -84,7 +84,7 @@ Evidence: [pipeline workflow](https://github.com/kamoca-labs/git/commit/9f5d173)
 
 Evidence: [repository-resolution fix](https://github.com/kamoca-labs/git/commit/2ae936e), [PR/MR guards](https://github.com/kamoca-labs/git/commit/0181958), [reviewers and targets](https://github.com/kamoca-labs/git/commit/b7242d7), [forge lookup](https://github.com/kamoca-labs/git/commit/a7c4da4), [forge workflows](https://github.com/kamoca-labs/git/commit/c491765).
 
-## 0.5.0 — 2026-10-15
+## 0.5.0 (2026-10-15)
 
 ### New features
 
@@ -93,7 +93,7 @@ Evidence: [repository-resolution fix](https://github.com/kamoca-labs/git/commit/
 
 Evidence: [PR/MR workflow](https://github.com/kamoca-labs/git/commit/dfa2bef).
 
-## 0.4.0 — 2026-10-06
+## 0.4.0 (2026-10-06)
 
 ### Breaking changes
 
@@ -111,7 +111,7 @@ Evidence: [PR/MR workflow](https://github.com/kamoca-labs/git/commit/dfa2bef).
 
 Evidence: [forge-neutral scope](https://github.com/kamoca-labs/git/commit/359d197), [sync](https://github.com/kamoca-labs/git/commit/1f4ccdc), [undo naming](https://github.com/kamoca-labs/git/commit/0fba291), [identity](https://github.com/kamoca-labs/git/commit/5ce388f).
 
-## 0.3.0 — 2026-10-06
+## 0.3.0 (2026-10-06)
 
 ### New features
 
@@ -124,7 +124,7 @@ Evidence: [forge-neutral scope](https://github.com/kamoca-labs/git/commit/359d19
 
 Evidence: [stacked branches](https://github.com/kamoca-labs/git/commit/2d73269), [undo](https://github.com/kamoca-labs/git/commit/e2cb194), [tag-only push fix](https://github.com/kamoca-labs/git/commit/d060067).
 
-## 0.2.0 — 2026-10-06
+## 0.2.0 (2026-10-06)
 
 ### Breaking changes
 
@@ -137,7 +137,7 @@ Evidence: [stacked branches](https://github.com/kamoca-labs/git/commit/2d73269),
 
 Evidence: [hook split](https://github.com/kamoca-labs/git/commit/f0d5a5b).
 
-## 0.1.0 — 2026-10-06
+## 0.1.0 (2026-10-06)
 
 ### New features
 
