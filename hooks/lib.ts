@@ -141,6 +141,17 @@ export function parseTitle(subject: string): Title | null {
   return match ? { type: match[1], scope: match[2] ?? null, description: match[3] } : null
 }
 
+// The CLI stores a typed prompt as a string. The desktop app stores it as text blocks
+// with origin.kind "human". Other block entries (tool results, skill bodies) are not prompts.
+function promptText(entry: any): string | undefined {
+  if (entry.type !== 'user' || entry.isMeta) return undefined
+  const content = entry.message?.content
+  if (typeof content === 'string') return content
+  if (!Array.isArray(content) || entry.origin?.kind !== 'human') return undefined
+  const texts = content.filter((block) => block?.type === 'text').map((block) => block.text)
+  return texts.length ? texts.join('\n') : undefined
+}
+
 function lastUserPrompt(transcriptPath?: string, { raw = false } = {}): string {
   let prompt = ''
   let lines: string[] = []
@@ -152,16 +163,23 @@ function lastUserPrompt(transcriptPath?: string, { raw = false } = {}): string {
   for (const line of lines) {
     if (!line.includes('"user"')) continue
     try {
-      const entry = JSON.parse(line)
-      const content = entry.message?.content
-      if (entry.type === 'user' && !entry.isMeta && typeof content === 'string') prompt = content
+      prompt = promptText(JSON.parse(line)) ?? prompt
     } catch {}
   }
   return raw ? prompt : prompt.replace(/<[^>]+>/g, ' ')
 }
 
+// The user's own words: no injected system reminders and no quoted lines.
+function typedByUser(prompt: string): string {
+  return prompt
+    .replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, ' ')
+    .split('\n')
+    .filter((line) => !/^\s*>/.test(line))
+    .join('\n')
+}
+
 export function isMainAllowed({ transcript_path }: HookInput): boolean {
-  return /(^|\s)\/git:main\b/.test(lastUserPrompt(transcript_path))
+  return /(^|\s)\/git:main\b/.test(typedByUser(lastUserPrompt(transcript_path, { raw: true })).replace(/<[^>]+>/g, ' '))
 }
 
 function quotedFlag(command: string, flag: RegExp): string | undefined {
