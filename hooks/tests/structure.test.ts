@@ -2,11 +2,36 @@ import assert from 'node:assert'
 import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
+import { rulePath } from './helpers.ts'
 
 const HOOKS_DIR = path.join(import.meta.dirname, '..')
-const rules = fs.readdirSync(path.join(HOOKS_DIR, 'rules')).map((file) => path.basename(file, '.ts'))
-const hooksJson = fs.readFileSync(path.join(HOOKS_DIR, 'hooks.json'), 'utf8')
-const wired = [...hooksJson.matchAll(/rules\/([\w-]+)\.ts/g)].map((match) => match[1])
+const rules = fs.readdirSync(path.join(HOOKS_DIR, 'rules'), { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.ts'))
+  .map((file) => file.slice(0, -'.ts'.length))
+type HookGroup = { hooks: { command: string }[] }
+
+const hooks: Record<string, HookGroup[]> = JSON.parse(fs.readFileSync(path.join(HOOKS_DIR, 'hooks.json'), 'utf8')).hooks
+const wired = Object.values(hooks)
+  .flat()
+  .flatMap((group) => group.hooks.map((hook) => hook.command))
+  .map((command) => command.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/rules\/([\w/-]+)\.ts"/)?.[1] ?? command)
+
+test('every rule sits in one domain folder', () => {
+  assert.deepStrictEqual(rules.filter((rule) => rule.split(path.sep).length !== 2), [])
+})
+
+test('every rule name is unique across domains', () => {
+  const names = rules.map((rule) => path.basename(rule))
+  assert.deepStrictEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
+})
+
+test('a rule name resolves to its file in a domain folder', () => {
+  assert.strictEqual(rulePath('commit-body'), path.join(HOOKS_DIR, 'rules', 'commit', 'commit-body.ts'))
+})
+
+test('an unknown rule name fails with its name', () => {
+  assert.throws(() => rulePath('no-such-rule'), /no-such-rule/)
+})
 
 test('every rule has a dedicated hook in hooks.json', () => {
   assert.deepStrictEqual(rules.filter((rule) => !wired.includes(rule)), [])
