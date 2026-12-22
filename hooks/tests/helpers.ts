@@ -6,6 +6,13 @@ import path from 'node:path'
 
 const RULES = path.join(import.meta.dirname, '..', 'rules')
 
+export function rulePath(rule: string): string {
+  const matches = fs.readdirSync(RULES, { recursive: true, encoding: 'utf8' })
+    .filter((file) => path.basename(file) === `${rule}.ts`)
+  if (matches.length !== 1) throw new Error(`expected one file for rule ${rule} in hooks/rules, found ${matches.length}`)
+  return path.join(RULES, matches[0])
+}
+
 export const BODY = 'Why: the old flow failed on large uploads.\nWhat: replaces the endpoint.'
 export const TRAILERS = 'Main-Justification: hotfix in production\nMain-Risk: no review'
 
@@ -102,7 +109,7 @@ export function sandbox(branch = 'feat/x'): Sandbox {
   ])
   prompt('/git:commit')
 
-  const call = (rule: string, toolCall: ToolCall) => spawnSync('node', [path.join(RULES, `${rule}.ts`)], {
+  const call = (rule: string, toolCall: ToolCall) => spawnSync('node', [rulePath(rule)], {
     input: JSON.stringify({ ...toolCall, cwd: repo, transcript_path: transcript }),
     encoding: 'utf8',
     env: { ...process.env, GIT_GUARD_AUDIT_LOG: auditLog, HOOK_CASES_LOG: casesLog },

@@ -7,62 +7,62 @@
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit-message-readable.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/commit-message-readable.ts\"",
             "timeout": 10,
             "statusMessage": "git:commit-message-readable: readable message"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/semantic-title.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/semantic-title.ts\"",
             "timeout": 10,
             "statusMessage": "git:semantic-title: semantic title"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/title-length.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/title-length.ts\"",
             "timeout": 10,
             "statusMessage": "git:title-length: title length"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/single-item-commit.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/single-item-commit.ts\"",
             "timeout": 10,
             "statusMessage": "git:single-item-commit: one subject per commit"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit-body.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/commit-body.ts\"",
             "timeout": 10,
             "statusMessage": "git:commit-body: body required"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/no-co-author.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/no-co-author.ts\"",
             "timeout": 10,
             "statusMessage": "git:no-co-author: no co-author"
           },
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/protected-branch-commit.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/branch/protected-branch-commit.ts\"",
             "timeout": 10,
             "statusMessage": "git:protected-branch-commit: commit on main"
           },
           {
             "type": "command",
             "if": "Bash(git push *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/protected-branch-push.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/branch/protected-branch-push.ts\"",
             "timeout": 10,
             "statusMessage": "git:protected-branch-push: push to main"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/no-force-branch-delete.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/branch/no-force-branch-delete.ts\"",
             "timeout": 10,
             "statusMessage": "git:no-force-branch-delete: delete with -d"
           }
@@ -73,37 +73,37 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-no-ai.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-no-ai.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-no-ai: PR/MR without AI mention"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-semantic-title.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-semantic-title.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-semantic-title: semantic PR/MR title"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-title-length.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-title-length.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-title-length: PR/MR title length"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-description.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-description.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-description: PR/MR description required"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-sections.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-sections.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-sections: PR/MR description sections"
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr-no-squash.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/mr/mr-no-squash.ts\"",
             "timeout": 10,
             "statusMessage": "git:mr-no-squash: no squash"
           }
@@ -114,7 +114,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/no-api-commit.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/commit/no-api-commit.ts\"",
             "timeout": 10,
             "statusMessage": "git:no-api-commit: commit only through git"
           }
@@ -128,7 +128,7 @@
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/main-audit.ts\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/rules/branch/main-audit.ts\"",
             "timeout": 10,
             "statusMessage": "git:main-audit: main audit"
           }

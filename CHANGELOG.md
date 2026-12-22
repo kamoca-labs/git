@@ -2,6 +2,14 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
+## 3.0.0 (2026-12-22)
+
+All the kamoca plugins move to 3.0.0 together. There is no 1.x or 2.x.
+
+### Improvements
+
+- The hook rules and their tests are grouped by domain in `commit/`, `branch/` and `mr/` folders under `hooks/rules/` and `hooks/tests/`. Rule names and behavior do not change. Run the tests with `node --test 'hooks/tests/**/*.test.ts'`.
+
 ## 0.12.0 (2026-12-21)
 
 ### New features
