@@ -2,6 +2,13 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
+## 3.0.1 (2026-12-22)
+
+### Fixes
+
+- `mr-no-ai` denied a PR/MR when an AI name was only in a folder that the command goes to, or in the path of the description file. It now reads the title, the description and the comment, not those paths.
+- `/git:review` called `craft:craft`, which does not exist any more. It uses the auditors of the plugin `code`.
+
 ## 3.0.0 (2026-12-22)
 
 All the kamoca plugins move to 3.0.0 together. There is no 1.x or 2.x.
