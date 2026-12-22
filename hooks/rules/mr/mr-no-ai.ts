@@ -1,14 +1,17 @@
-import { bodyFile, deny, mergeRequest, readInput, withoutHeredoc } from '../../lib.ts'
+import { bodyFile, deny, heredocBodies, mergeRequest, readInput, withoutHeredoc } from '../../lib.ts'
 
 const WRITES_MR = /\b(gh\s+pr\s+(create|edit|comment|review)|glab\s+mr\s+(create|update|note))\b/
 const AI_MENTION = /co-authored-by|generated (with|by)|🤖|\b(claude|anthropic|openai|chatgpt|gpt-?\d|copilot|gemini|codex|deepseek)/i
 const INLINE_CODE = /`[^`\n]*`/g
+const PATH = String.raw`(?:"[^"\n]*"|'[^'\n]*'|[^\s;&|]+)`
+const FOLDER_OR_FILE_READ = new RegExp(String.raw`(?:(?:^|&&|\|\||[;\n])\s*cd\s+|\bgit\s+-C\s+|\s(?:--body-file|-F)(?:=|\s+))${PATH}`, 'g')
 
 const input = readInput()
 const command = input.tool_input.command || ''
 
 function writtenText(): string {
-  if (WRITES_MR.test(withoutHeredoc(command))) return `${command}\n${bodyFile(input) ?? ''}`
+  const flags = withoutHeredoc(command)
+  if (WRITES_MR.test(flags)) return [flags.replace(FOLDER_OR_FILE_READ, ' '), ...heredocBodies(command), bodyFile(input) ?? ''].join('\n')
   const request = mergeRequest(input)
   return request ? `${request.title ?? ''}\n${request.description ?? ''}` : ''
 }
