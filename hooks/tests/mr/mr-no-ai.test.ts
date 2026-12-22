@@ -72,6 +72,32 @@ test('accepts a file and a path in backticks', () => {
   }
 })
 
+const CREATE = `gh pr create --title 'fix: x'`
+
+test('accepts a folder with an AI name that the command only goes to or reads from', () => {
+  const box = sandbox()
+  fs.mkdirSync(path.join(box.repo, 'claude'))
+  fs.writeFileSync(path.join(box.repo, 'claude', 'notes.md'), MR_DESCRIPTION)
+  for (const command of [
+    `cd /home/me/claude/plugins && ${CREATE} --body '${MR_DESCRIPTION}'`,
+    `cd "/home/me/claude/my plugins" && git push && ${CREATE} --body '${MR_DESCRIPTION}'`,
+    `git push; cd claude; ${CREATE} --body-file - <<'EOF'\n${MR_DESCRIPTION}\nEOF`,
+    `git -C ~/claude/plugins push && ${CREATE} --body '${MR_DESCRIPTION}'`,
+    `${CREATE} --body-file claude/notes.md`,
+    `${CREATE} -F "claude/notes.md"`,
+  ]) allowed(box.run(RULE, command))
+})
+
+test('denies an AI mention in the text, also when the folder has an AI name', () => {
+  const box = sandbox()
+  for (const command of [
+    `cd /home/me/claude && ${CREATE} --body 'Made with Claude.'`,
+    `cd /home/me/claude && ${CREATE} --body-file - <<'EOF'\n${MR_DESCRIPTION}\nMade with Claude.\nEOF`,
+    `cd /home/me/claude && gh pr create --title 'feat: add claude support' --body '${MR_DESCRIPTION}'`,
+    `${CREATE} --body-file - <<'EOF'\n${MR_DESCRIPTION}\ncd claude/plugins\nEOF`,
+  ]) denied(box.run(RULE, command), /\[git:mr-no-ai\]/)
+})
+
 test('ignores what does not write to the PR/MR', () => {
   const { call, run, commit } = sandbox()
   allowed(run(RULE, 'gh pr view 2 --json body'))

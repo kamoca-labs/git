@@ -27,7 +27,7 @@ Read with Read:
    - **bugs**: wrong logic, edge case, swallowed error, concurrency, lost data;
    - **security**: input without validation, a secret in the code, a missing permission;
    - **description × code**: does the PR/MR do what its `## What changes` section says (or `## O que muda` in an older PR/MR)? Is there a test for the `## How to test` section?
-   - **design**: invoke the `craft:craft` skill (Skill tool) on the changed files, if the plugin is installed.
+   - **design**: duplication, coupling and code that must not exist. If the plugin `code` is installed and the repo is cloned, start `code:backend:auditor` or `code:frontend:auditor`, by the side that changed, with the diff range and what the PR/MR promises. They only read. Check each finding yourself.
    Do not repeat what the open discussions already say. Do not comment on style that a linter catches.
 6. Show the findings to the user before you publish, one per line: `file:line`, severity (`blocking`, `suggestion`, `nit`) and the comment, written as the comments reference says. Wait for the confirmation. The user can cut or rewrite any finding.
 7. Publish everything in a single review, as the comments reference says.

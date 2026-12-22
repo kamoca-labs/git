@@ -97,6 +97,11 @@ test('a reference with more than 100 lines starts with a table of contents', () 
   }
 })
 
+test('the review of the design uses the read-only auditors of the plugin code', () => {
+  assert.match(skillText('review'), /`code:backend:auditor`.*`code:frontend:auditor`/)
+  for (const skill of skills) assert.doesNotMatch(skillText(skill), /craft:craft\b/, skill)
+})
+
 test('no file names the git:forge skill, which is now a reference', () => {
   const files = [
     ...skills.map(skillText),

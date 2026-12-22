@@ -93,6 +93,10 @@ export function withoutHeredoc(command: string): string {
   return command.replace(new RegExp(HEREDOC.source, 'g'), '')
 }
 
+export function heredocBodies(command: string): string[] {
+  return [...command.matchAll(new RegExp(HEREDOC.source, 'g'))].map((match) => match[2])
+}
+
 export function runsGit(command: string, subcommand: string): boolean {
   return new RegExp(`\\bgit\\s+${GIT_GLOBAL_OPTIONS}${subcommand}\\b`).test(withoutHeredoc(command))
 }
