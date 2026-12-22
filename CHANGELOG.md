@@ -2,6 +2,10 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
+## 5.0.0 (2026-12-22)
+
+All the kamoca plugins move to 5.0.0 together, so they share one number again. There is no 4.x. Nothing else changes from 3.0.1.
+
 ## 3.0.1 (2026-12-22)
 
 ### Fixes
