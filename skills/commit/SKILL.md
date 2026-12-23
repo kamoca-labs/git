@@ -18,6 +18,7 @@ The plugin hooks (`[git:<rule>]`, one per rule) validate everything below. If a 
 1. Run `git status`, `git diff` and `git log -10 --oneline`. Follow the language and the scope style that the repo already uses.
 2. Read the conversation to understand **why** the change exists. The body records this. The diff already shows how.
 3. Branch:
+   - on main or master, when `git config --local --get kamoca.directMain` prints `true`: stay on main, commit in the normal format and push. No PR/MR and no trailers. Never set this option yourself: it is a choice of the user;
    - on main or master without `/git:main`: run `git switch -c <type>/<subject-kebab>` before the commit;
    - on main with `/git:main`: follow the section "Commit on main".
 4. Group the changes by subject: **one subject per commit**. A structural change and a behavior change are two subjects (see "Structural versus behavior"). Use an explicit `git add <paths>`. Never run a blind `git add -A`.

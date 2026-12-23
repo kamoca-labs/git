@@ -1,10 +1,10 @@
-import { commitMessage, deny, isCommit, isMainAllowed, isProtectedBranch, readInput } from '../../lib.ts'
+import { commitMessage, deny, isCommit, isDirectMainRepo, isMainAllowed, isProtectedBranch, readInput } from '../../lib.ts'
 
 const TRAILERS = ['Main-Justification:', 'Main-Risk:']
 
 const input = readInput()
 
-if (isCommit(input) && isProtectedBranch(input.cwd)) {
+if (isCommit(input) && isProtectedBranch(input.cwd) && !isDirectMainRepo(input.cwd)) {
   if (!isMainAllowed(input)) deny('protected-branch-commit', 'A commit on main needs /git:main in your prompt. Create a branch.')
   const body = commitMessage(input)?.body
   const missing = body === undefined ? [] : TRAILERS.filter((trailer) => !body.includes(trailer))

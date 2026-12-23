@@ -89,6 +89,11 @@ export function isProtectedBranch(cwd: string): boolean {
   return PROTECTED_BRANCH.test(git(cwd, 'rev-parse', '--abbrev-ref', 'HEAD'))
 }
 
+// The owner opts a repository in on each machine: git config kamoca.directMain true
+export function isDirectMainRepo(cwd: string): boolean {
+  return git(cwd, 'config', '--local', '--get', 'kamoca.directMain') === 'true'
+}
+
 export function withoutHeredoc(command: string): string {
   return command.replace(new RegExp(HEREDOC.source, 'g'), '')
 }

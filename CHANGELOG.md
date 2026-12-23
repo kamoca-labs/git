@@ -2,6 +2,12 @@
 
 Notes reconstructed from commits and manifest versions. Historical dates identify recorded version changes rather than previously published tags. Later refinements at the same manifest version are included with that version. Empty categories are omitted.
 
+## 5.1.0 (2026-12-23)
+
+### New features
+
+- A repository can allow direct commits and pushes to `main`, without `/git:main` and without a PR/MR. The user opts it in on each machine with `git config kamoca.directMain true`. The message rules still apply.
+
 ## 5.0.0 (2026-12-22)
 
 All the kamoca plugins move to 5.0.0 together, so they share one number again. There is no 4.x. Nothing else changes from 3.0.1.
